@@ -1,0 +1,28 @@
+[package]
+name = "winols-noread"
+version = "0.4.1"
+edition = "2024"
+description = "A small, non-invasive tool for inspecting and removing WinOLS data signatures"
+license = "MIT"
+repository = "https://github.com/Shallow-awa/WinolsNOREAD"
+
+[lib]
+name = "winols_noread"
+path = "src/lib.rs"
+
+[[bin]]
+name = "winols-noread"
+path = "src/main.rs"
+
+[[bin]]
+name = "winols-noread-gui"
+path = "src/bin/winols-noread-gui.rs"
+
+[dependencies]
+eframe = { version = "0.38.1", default-features = false, features = ["glow", "default_fonts", "system_fonts"] }
+rfd = { version = "0.18.0", features = ["common-controls-v6"] }
+
+[profile.release]
+strip = true
+lto = true
+codegen-units = 1
